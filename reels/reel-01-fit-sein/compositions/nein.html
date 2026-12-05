@@ -1,0 +1,28 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Archivo Black", sans-serif; }
+    #nein-box { position: absolute; left: 120px; top: 520px; width: 680px; }
+    #nein-word { font-size: 230px; line-height: 0.95; letter-spacing: -0.03em; color: #ff5a1f; }
+    #nein-line { margin-top: 56px; font-family: "Inter", sans-serif; font-weight: 900; font-size: 64px; line-height: 1.12;
+      letter-spacing: -0.02em; color: #f2ede6; }
+    #nein-line .w { display: inline-block; }
+  </style>
+  <div id="root" data-composition-id="nein" data-width="1080" data-height="1920">
+    <div id="nein-wrap" class="clip" data-start="0" data-duration="3.2" data-track-index="1">
+      <div id="nein-box">
+        <div id="nein-word">Nein.</div>
+        <p id="nein-line"><span class="w" id="nl1">Du</span> <span class="w" id="nl2">fängst</span> <span class="w" id="nl3">da</span> <span class="w" id="nl4">an,</span><br><span class="w" id="nl5">wo</span> <span class="w" id="nl6">du</span> <span class="w" id="nl7">stehst.</span></p>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#nein-word", { opacity: 0, scale: 1.25, filter: "blur(14px)" },
+      { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.35, ease: "expo.out", transformOrigin: "left center" }, 0.05);
+    ["#nl1","#nl2","#nl3","#nl4","#nl5","#nl6","#nl7"].forEach((id, i) => {
+      tl.fromTo(id, { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, ease: "power4.out" }, 0.75 + i * 0.09);
+    });
+    tl.fromTo("#nein-box", { opacity: 1, filter: "blur(0px)" }, { opacity: 0, filter: "blur(10px)", duration: 0.2, ease: "power3.in" }, 2.95);
+    window.__timelines["nein"] = tl;
+  </script>
+</template>

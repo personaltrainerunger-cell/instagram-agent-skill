@@ -1,0 +1,34 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Inter", sans-serif; }
+    #cta-flood { position: absolute; inset: 0; background: #ff5a1f; }
+    #cta-box { position: absolute; left: 120px; top: 500px; width: 680px; }
+    #cta-q { font-weight: 900; font-size: 60px; line-height: 1.1; letter-spacing: -0.02em; color: #141312; }
+    #cta-main { margin-top: 30px; font-family: "Archivo Black", sans-serif; font-size: 100px; line-height: 1.0; letter-spacing: -0.02em; color: #141312; }
+    #cta-pill { display: inline-block; margin-top: 56px; padding: 24px 40px; border-radius: 999px; background: #141312;
+      color: #f2ede6; font-weight: 900; font-size: 44px; }
+    #cta-brand { position: absolute; left: 120px; top: 1120px; width: 660px; font-family: "Archivo Black", sans-serif;
+      font-size: 40px; letter-spacing: 0.06em; color: #141312; }
+    #cta-ort { display: block; font-family: "Inter", sans-serif; font-weight: 700; font-size: 30px; letter-spacing: 0.1em; margin-top: 6px; }
+  </style>
+  <div id="root" data-composition-id="cta" data-width="1080" data-height="1920">
+    <div id="cta-wrap" class="clip" data-start="0" data-duration="3.8" data-track-index="1">
+      <div id="cta-flood"></div>
+      <div id="cta-box">
+        <div id="cta-q">Dein erstes Training?</div>
+        <div id="cta-main">Probe&shy;training buchen</div>
+        <div id="cta-pill">Link in Bio →</div>
+      </div>
+      <div id="cta-brand">HYBRIDSCHMIEDE<span id="cta-ort">BAD KREUZNACH</span></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#cta-flood", { clipPath: "circle(0% at 50% 50%)" }, { clipPath: "circle(75% at 50% 50%)", duration: 0.4, ease: "power2.inOut" }, 0);
+    tl.fromTo("#cta-q", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" }, 0.35);
+    tl.fromTo("#cta-main", { opacity: 0, y: 40, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5, ease: "expo.out" }, 0.6);
+    tl.fromTo("#cta-pill", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.4)", transformOrigin: "left center" }, 1.0);
+    tl.fromTo("#cta-brand", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 1.25);
+    window.__timelines["cta"] = tl;
+  </script>
+</template>

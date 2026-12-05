@@ -1,0 +1,28 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Archivo Black", sans-serif; }
+    #hook-box { position: absolute; left: 120px; top: 560px; width: 680px; }
+    #hook-kicker { font-family: "Inter", sans-serif; font-weight: 700; font-size: 34px; letter-spacing: 0.12em;
+      text-transform: uppercase; color: #ff5a1f; margin-bottom: 36px; }
+    #hook-title { font-size: 108px; line-height: 1.02; letter-spacing: -0.02em; color: #f2ede6; }
+    #hook-title .w { display: inline-block; color: #8a847e; }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <div id="hook-wrap" class="clip" data-start="0" data-duration="3" data-track-index="1">
+      <div id="hook-box">
+        <div id="hook-kicker">Ehrliche Frage</div>
+        <h1 id="hook-title"><span class="w" id="hw1">Muss</span> <span class="w" id="hw2">ich</span><br><span class="w" id="hw3">schon</span> <span class="w" id="hw4">fit</span><br><span class="w" id="hw5">sein?</span></h1>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const ids = ["#hw1", "#hw2", "#hw3", "#hw4", "#hw5"];
+    ids.forEach((id, i) => {
+      const to = id === "#hw4" ? "#ff5a1f" : "#f2ede6";
+      tl.fromTo(id, { color: "#8a847e" }, { color: to, duration: 0.12, ease: "none" }, 0.15 + i * 0.22);
+    });
+    tl.fromTo("#hook-box", { opacity: 1, filter: "blur(0px)" }, { opacity: 0, filter: "blur(10px)", duration: 0.2, ease: "power3.in" }, 2.75);
+    window.__timelines["hook"] = tl;
+  </script>
+</template>

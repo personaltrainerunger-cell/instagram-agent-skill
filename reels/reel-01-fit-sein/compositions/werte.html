@@ -1,0 +1,30 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Inter", sans-serif; }
+    #werte-box { position: absolute; left: 120px; top: 470px; width: 660px; }
+    #werte-kicker { font-weight: 700; font-size: 34px; letter-spacing: 0.12em; text-transform: uppercase; color: #ff5a1f; margin-bottom: 40px; }
+    .werte-row { display: flex; align-items: center; gap: 28px; padding: 30px 0; border-top: 3px solid #2e2b29; }
+    .werte-num { font-family: "Archivo Black", sans-serif; font-size: 44px; color: #ff5a1f; width: 64px; }
+    .werte-txt { font-weight: 900; font-size: 54px; line-height: 1.08; letter-spacing: -0.02em; color: #f2ede6; }
+  </style>
+  <div id="root" data-composition-id="werte" data-width="1080" data-height="1920">
+    <div id="werte-wrap" class="clip" data-start="0" data-duration="3.5" data-track-index="1">
+      <div id="werte-box">
+        <div id="werte-kicker">Bei uns heißt das</div>
+        <div class="werte-row" id="wr1"><span class="werte-num">01</span><span class="werte-txt">Technik vor Gewicht</span></div>
+        <div class="werte-row" id="wr2"><span class="werte-num">02</span><span class="werte-txt">Max. 12 pro Kurs</span></div>
+        <div class="werte-row" id="wr3"><span class="werte-num">03</span><span class="werte-txt">Jedes Level willkommen</span></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#werte-kicker", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" }, 0.05);
+    ["#wr1", "#wr2", "#wr3"].forEach((id, i) => {
+      tl.fromTo(id, { opacity: 0, x: -60, filter: "blur(8px)" },
+        { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.45, ease: "expo.out" }, 0.3 + i * 0.7);
+    });
+    tl.fromTo("#werte-box", { opacity: 1, filter: "blur(0px)" }, { opacity: 0, filter: "blur(10px)", duration: 0.2, ease: "power3.in" }, 3.25);
+    window.__timelines["werte"] = tl;
+  </script>
+</template>
